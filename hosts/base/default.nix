@@ -8,6 +8,7 @@
 {
   nixpkgs.hostPlatform = "x86_64-linux";
   nixpkgs.config.allowUnfree = true;
+
   boot.kernelParams = [ "mem_sleep_default=deep" ];
 
   boot.loader = {
@@ -52,6 +53,15 @@
   security.rtkit.enable = true;
 
   time.timeZone = "America/New_York";
+
+  imports = [
+    inputs.rex.nixosModules.default {
+      services.rex.enable = true;
+      users.users.mark = {
+        extraGroups = [ "rex" ];
+      };
+    }
+  ];
 
   environment.systemPackages = with pkgs; [
     alsa-utils
@@ -141,6 +151,7 @@
 
   services.displayManager.noctalia-greeter = {
     enable = true;
+    passwordlessSyncUsers = [ "mark" ];
     settings = {
       cursor.size = 32;
       keyboard.layout = "us";
