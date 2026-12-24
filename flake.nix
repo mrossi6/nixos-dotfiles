@@ -39,6 +39,7 @@
     pixie-sddm = {
       url = "github:xCaptaiN09/pixie-sddm";
     };
+    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
